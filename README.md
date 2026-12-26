@@ -9,8 +9,9 @@ FreshersForge is a local-first learning workbench for early-career developers. P
 ## What you can do
 
 - Create learning roadmaps for Java, Spring Boot, APIs, databases, or any topic you choose.
-- Get a structured set of practical steps generated from your goal.
+- Get a structured set of practical steps that leave behind work samples, tests, and project notes.
 - Track completed steps and see roadmap progress update immediately.
+- Export a Markdown portfolio snapshot of completed work and what's next, with a reminder to review it and add links before sharing.
 - Ask the built-in coach for the next unfinished action and why it comes next.
 - Run the app locally with an embedded H2 database, or switch to MySQL.
 - Optionally connect Ollama for generative plans without sending prompts to a hosted AI service.
@@ -21,6 +22,7 @@ FreshersForge is a local-first learning workbench for early-career developers. P
 2. Choose **Create a learning roadmap**.
 3. Enter a goal such as “Ship my first Spring Boot API” and a focus such as “Java, Spring Boot and REST APIs”.
 4. Work through the generated steps and mark each one complete.
+5. Select **Export portfolio snapshot** on a roadmap to download a Markdown progress summary. Add links to your work and review it before sharing; completion is self-reported.
 
 No account or external API key is needed. By default, your roadmap data stays in a local H2 database file under `data/`.
 
@@ -155,6 +157,7 @@ src/
 - **MySQL:** an optional MySQL 8.4 profile and Docker Compose service; H2 makes the first local run lightweight.
 - **JavaScript, HTML, and CSS:** a responsive, dependency-free frontend with form validation feedback, progress indicators, and accessible status messages.
 - **Generative and agentic AI:** optional local text generation plus a transparent plan-observe-recommend-confirm learning loop.
+- **Portfolio-first learning:** roadmap exercises produce tangible samples, and learners can export a transparent, self-reported progress snapshot.
 
 ## Configuration
 

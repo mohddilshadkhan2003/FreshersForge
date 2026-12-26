@@ -41,6 +41,10 @@ public class CoachService {
                 Learner has %d hours per week. Return only valid JSON with this shape:
                 {"steps":[{"title":"short action","detail":"one concrete exercise"}]}
                 Include 4 to 6 sequential steps. Keep each exercise small and practical.
+                Each step must leave behind a tangible work sample (such as a tested feature,
+                short demo, design, or clear README note) that the learner can review or share.
+                Finish with a small portfolio-ready project that demonstrates the skill.
+                Do not claim that any work is completed; the learner decides when to mark steps done.
                 """.formatted(focus, hoursPerWeek);
         JsonNode response = restClient.post()
                 .uri(ollamaUrl.replaceAll("/+$", "") + "/api/generate")
@@ -75,15 +79,15 @@ public class CoachService {
         String topic = focus.toLowerCase();
         if (topic.contains("java") || topic.contains("spring")) {
             return List.of(
-                    new PlanStep("Build your Java foundations", "Practice classes, interfaces, collections, and exception handling with a small console app."),
-                    new PlanStep("Expose a useful REST API", "Create a Spring Boot controller for one resource and try each endpoint with curl."),
-                    new PlanStep("Persist real data", "Connect JdbcTemplate to MySQL and add create, read, update, and delete operations."),
-                    new PlanStep("Ship a complete feature", "Build a small HTML, CSS, and JavaScript client, then document how to run it locally."));
+                    new PlanStep("Build a Java foundations demo", "Create a small console app that uses classes, collections, and exception handling; add a README with example output."),
+                    new PlanStep("Ship a tested REST endpoint", "Build a Spring Boot resource endpoint, add a focused test, and save a curl example in your project README."),
+                    new PlanStep("Persist and verify real data", "Connect JdbcTemplate to MySQL, implement a useful data flow, and document the schema and one verification query."),
+                    new PlanStep("Publish a complete feature", "Build a small client for your API, add a screenshot or demo notes, and document how to run the project locally."));
         }
         return List.of(
-                new PlanStep("Map the fundamentals", "Write down the core concepts for " + focus + " and explain each one in your own words."),
-                new PlanStep("Build a tiny first version", "Create a small working example that uses one core concept end to end."),
-                new PlanStep("Practice with feedback", "Add one edge case, test it, and record what you learned."),
-                new PlanStep("Publish your progress", "Polish the example, write a clear README, and share what you would improve next."));
+                new PlanStep("Map the fundamentals", "Write a one-page concept map for " + focus + " and save it alongside your project notes."),
+                new PlanStep("Build a tiny first version", "Create a small working example that uses one core concept end to end and capture how to run it."),
+                new PlanStep("Practice with feedback", "Add one edge case, test it, and record the result and what you changed."),
+                new PlanStep("Publish a portfolio-ready sample", "Polish the example, write a clear README with evidence of how it works, and note what you would improve next."));
     }
 }

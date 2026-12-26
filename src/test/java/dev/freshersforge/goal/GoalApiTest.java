@@ -29,6 +29,9 @@ class GoalApiTest {
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.steps", hasSize(4)))
+                .andExpect(jsonPath("$.steps[0].detail")
+                        .value(org.hamcrest.Matchers.containsString("README")))
+                .andExpect(jsonPath("$.steps[3].title").value("Publish a complete feature"))
                 .andReturn().getResponse().getContentAsString();
 
         com.fasterxml.jackson.databind.JsonNode goal =

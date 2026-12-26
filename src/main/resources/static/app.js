@@ -45,8 +45,50 @@ function render() {
         <div class="step-text">${escapeHtml(step.title)}<span class="step-detail">${escapeHtml(step.detail)}</span></div>
       </div>`).join("")}</div>
       <div class="agent-row"><strong>✳ NEXT MOVE</strong> &nbsp;${nextStep ? `${escapeHtml(nextStep.title)} — ${escapeHtml(goal.nextAction.rationale)}` : "Roadmap complete — review what you built and pick a stretch goal."}</div>
+      <button class="button button-secondary export-button" data-export-goal="${goal.id}" type="button">Export portfolio snapshot <span>↗</span></button>
     </article>`;
   }).join("");
+}
+
+function markdownText(value) {
+  return String(value).replace(/([\\`*_{}\[\]()#+.!|>~-])/g, "\\$1").replace(/\s+/g, " ").trim();
+}
+
+function exportPortfolio(goalId) {
+  const goal = goals.find((item) => item.id === Number(goalId));
+  if (!goal) return;
+
+  const completed = goal.steps.filter((step) => step.status === "DONE");
+  const remaining = goal.steps.filter((step) => step.status !== "DONE");
+  const progress = goal.steps.length ? Math.round((completed.length / goal.steps.length) * 100) : 0;
+  const lines = [
+    `# ${markdownText(goal.title)}`,
+    "",
+    `**Focus:** ${markdownText(goal.focus)}  `,
+    `**Weekly commitment:** ${goal.hoursPerWeek} hours  `,
+    `**Progress:** ${progress}% (${completed.length} of ${goal.steps.length} steps)`,
+    "",
+    "> Progress is self-reported. Add links to your work and review this snapshot before sharing.",
+    "",
+    "## Work completed",
+    ...(completed.length
+      ? completed.flatMap((step) => [`- **${markdownText(step.title)}** — ${markdownText(step.detail)}`])
+      : ["- No steps marked complete yet."]),
+    "",
+    "## Up next",
+    ...(remaining.length
+      ? remaining.map((step) => `- **${markdownText(step.title)}** — ${markdownText(step.detail)}`)
+      : ["- Roadmap complete. Choose a stretch project or deepen your existing work."]),
+    "",
+  ];
+  const filename = markdownText(goal.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "learning-roadmap";
+  const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${filename}-portfolio-snapshot.md`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("Portfolio snapshot downloaded. Add links to your work before sharing.");
 }
 
 async function loadGoals() {
@@ -98,6 +140,11 @@ form.addEventListener("submit", async (event) => {
 });
 
 roadmapList.addEventListener("click", async (event) => {
+  const exportButton = event.target.closest("[data-export-goal]");
+  if (exportButton) {
+    exportPortfolio(exportButton.dataset.exportGoal);
+    return;
+  }
   const button = event.target.closest(".step-check:not(:disabled)");
   if (!button) return;
   button.disabled = true;
