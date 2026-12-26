@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS learning_goals (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    focus VARCHAR(120) NOT NULL,
+    hours_per_week INT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS learning_steps (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    goal_id BIGINT NOT NULL,
+    title VARCHAR(160) NOT NULL,
+    detail VARCHAR(500) NOT NULL,
+    status VARCHAR(16) NOT NULL DEFAULT 'TODO',
+    position INT NOT NULL,
+    CONSTRAINT fk_learning_steps_goal FOREIGN KEY (goal_id)
+        REFERENCES learning_goals(id) ON DELETE CASCADE
+);
