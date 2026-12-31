@@ -134,10 +134,12 @@ src/
 │   ├── java/dev/freshersforge/
 │   │   ├── FreshersForgeApplication.java
 │   │   └── goal/
-│   │       ├── CoachService.java       # Roadmap rules and optional Ollama client
-│   │       ├── GoalController.java     # REST API and input checks
+│   │       ├── CoachService.java       # Starter plans and optional Ollama client
+│   │       ├── GoalController.java     # Roadmap REST endpoints
+│   │       ├── GoalService.java        # Roadmap use cases and input checks
 │   │       ├── GoalModels.java         # Typed request/response records
-│   │       └── GoalRepository.java      # SQL persistence with JdbcTemplate
+│   │       ├── HealthController.java   # Database-backed health endpoint
+│   │       └── GoalRepository.java     # SQL persistence with JdbcTemplate
 │   └── resources/
 │       ├── application.properties      # Local H2 defaults
 │       ├── application-mysql.properties
@@ -145,8 +147,11 @@ src/
 │       └── static/                     # HTML, CSS, and vanilla JavaScript
 └── test/
     └── java/dev/freshersforge/goal/
-        └── GoalApiTest.java
+        ├── GoalApiTest.java            # HTTP and persistence integration coverage
+        └── GoalServiceTest.java        # Isolated roadmap business-rule tests
 ```
+
+Contributor setup, project boundaries, and verification commands are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Concepts demonstrated
 
